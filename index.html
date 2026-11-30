@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umbra Mutual — Shadow Insurance &amp; Actuarial Telemetry</title>
+  <meta name="description" content="Certified coverage for an asset that cannot be lost, stolen, or liquidated. Underwrite your shadow in 60 seconds with Umbra Mutual (fictional)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#home" class="brand" aria-label="Umbra Mutual Home">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M16 2 A14 14 0 0 1 16 30 Z" fill="currentColor" />
+        </svg>
+        <span class="brand__name">Umbra Mutual</span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <a href="#quote">Underwriting</a>
+        <a href="#market">Shadow Index</a>
+        <a href="#claims">Claims Desk</a>
+        <a href="#about">Charter</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#quote" class="btn btn--sm btn--primary">Get Certified</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" hidden="" aria-label="Mobile">
+      <a href="#quote">Underwriting</a>
+      <a href="#market">Shadow Index</a>
+      <a href="#claims">Claims Desk</a>
+      <a href="#about">Charter</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO + INTERACTIVE SOLAR SIMULATOR ===== -->
+    <section id="home" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1>
+            Insure your shadow.<br />
+            <em>Before solar noon takes everything.</em>
+          </h1>
+          <p class="lede">
+            Shadows cannot be stolen, mortgaged, or misplaced. Umbra Mutual underwrites them anyway.
+            Calibrate your height and local solar angle to mint a certified, legally meaningless policy in under 60 seconds.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#quote">
+              Underwrite My Shadow
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn--outline btn--lg" href="#claims">File a Night-Time Claim</a>
+          </div>
+        </div>
+
+        <!-- Interactive Solar Telemetry Stage -->
+        <div class="solar-card" aria-label="Interactive solar shadow simulator">
+          <div class="solar-card__header">
+            <div>
+              <span class="mono-label">LIVE TELEMETRY · SIMULATOR</span>
+              <h2 class="solar-card__title">Solar Angle &amp; Attachment</h2>
+            </div>
+            <span class="status-pill" id="simRiskPill">LOW RISK</span>
+          </div>
+
+          <div class="solar-stage" id="solarStage" data-phase="day">
+            <div class="solar-stage__sky"></div>
+            <div class="solar-stage__arc" aria-hidden="true"></div>
+            <div class="solar-stage__sun" id="simSun" aria-hidden="true" style="left: 66.2963%; top: 29.0811%; opacity: 1;"></div>
+            <div class="solar-stage__horizon"></div>
+            <div class="solar-stage__ground"></div>
+
+            <div class="solar-stage__subject" aria-hidden="true">
+              <div class="subject-shadow" id="simShadow" style="opacity: 0.52; transform-origin: left center; left: 20px; transform: scaleX(1.33) skewX(-28deg);"></div>
+              <svg class="subject-figure" viewBox="0 0 40 120" width="40" height="120">
+                <circle cx="20" cy="14" r="10" fill="currentColor"></circle>
+                <path d="M10 30 C10 27 30 27 30 30 L33 72 L26 72 L24 116 L16 116 L14 72 L7 72 Z" fill="currentColor"></path>
+              </svg>
+            </div>
+
+            <div class="solar-stage__hud">
+              <span>TIME <strong id="simTime">15:30</strong></span>
+              <span>LENGTH <strong id="simLength">233 cm</strong></span>
+            </div>
+          </div>
+
+          <div class="solar-controls">
+            <div class="solar-slider-row">
+              <label for="solarTimeInput" class="mono-label">DRAG TIME OF DAY</label>
+              <span class="mono-val" id="simPhaseLabel">Afternoon</span>
+            </div>
+            <input id="solarTimeInput" type="range" min="6" max="22" step="0.1" value="15.5">
+            <div class="preset-row" role="group" aria-label="Time presets">
+              <button type="button" class="chip-btn" data-time="7.5">Dawn</button>
+              <button type="button" class="chip-btn" data-time="12">Solar Noon</button>
+              <button type="button" class="chip-btn is-active" data-time="15.5">Afternoon</button>
+              <button type="button" class="chip-btn" data-time="18.2">Golden Hour</button>
+              <button type="button" class="chip-btn" data-time="21.5">Night</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 1: UNDERWRITING STUDIO ===== -->
+    <section id="quote" class="section section--bordered">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Step 01 · Underwriting Studio</p>
+          <h2>Configure your shadow policy</h2>
+          <p class="section-sub">No email required. No payment accepted. Real-time actuarial pricing in imaginary USD.</p>
+        </div>
+
+        <div class="studio-grid">
+          <form id="quoteForm" class="card form-card" novalidate="">
+            <div class="form-row">
+              <div class="field">
+                <label for="holderName">Policyholder Name <span class="muted">(optional)</span></label>
+                <input id="holderName" name="holderName" type="text" placeholder="e.g. A. Mercer" maxlength="42">
+              </div>
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="heightInput">Height</label>
+                  <div class="unit-toggle" role="group" aria-label="Height unit">
+                    <button type="button" class="unit-btn is-active" data-unit="cm">cm</button>
+                    <button type="button" class="unit-btn" data-unit="in">in</button>
+                  </div>
+                </div>
+                <div class="range-input-wrap">
+                  <input id="heightRange" type="range" min="50" max="250" value="175" aria-label="Height slider">
+                  <input id="heightInput" name="height" type="number" min="50" max="250" value="175" required="">
+                </div>
+                <span class="hint" id="heightHint">175 cm (5'9") · Used for cast-length telemetry.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="sunSelect">Sunlight Conditions</label>
+                <select id="sunSelect" name="sun">
+                  <option value="sunny">Blazing Sun (1.8× cast)</option>
+                  <option value="partly">Partly Cloudy (0.9× cast)</option>
+                  <option value="cloudy">Overcast (0.2× cast)</option>
+                  <option value="night">Night / No Sun (0.0× cast)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vibeSelect">Shadow Temperament</label>
+                <select id="vibeSelect" name="vibe">
+                  <option value="loyal">Loyal (Follows closely)</option>
+                  <option value="moody">Moody (Drifts near dusk)</option>
+                  <option value="chaotic">Chaotic (Unpredictable angles)</option>
+                  <option value="avoidant">Avoidant (Leaves at noon)</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="riders-fieldset">
+              <legend>Optional Coverage Riders</legend>
+              <label class="rider-item">
+                <input type="checkbox" name="rider" value="noon" data-cost="0" checked="">
+                <span class="rider-item__text">
+                  <strong>Solar Noon Abandonment Waiver</strong>
+                  <span>Acknowledges your shadow briefly hides under your shoes at 12:00.</span>
+                </span>
+                <span class="rider-item__price">+$0.00/mo</span>
+              </label>
+              <label class="rider-item">
+                <input type="checkbox" name="rider" value="flashlight" data-cost="2.5">
+                <span class="rider-item__text">
+                  <strong>Artificial Light Distortion Shield</strong>
+                  <span>Covers sudden 4-meter stretching caused by streetlamps.</span>
+                </span>
+                <span class="rider-item__price">+$2.50/mo</span>
+              </label>
+              <label class="rider-item">
+                <input type="checkbox" name="rider" value="emotional" data-cost="1.99">
+                <span class="rider-item__text">
+                  <strong>Emotional Support Shade</strong>
+                  <span>Priority reassurance when your shadow looks taller than you.</span>
+                </span>
+                <span class="rider-item__price">+$1.99/mo</span>
+              </label>
+            </fieldset>
+
+            <button class="btn btn--primary btn--lg btn--full" type="submit">
+              Issue Certified Policy
+            </button>
+            <p class="form-disclaimer">
+              By issuing this policy, you acknowledge that Umbra Mutual is fictional and your shadow is already attached to you for free.
+            </p>
+          </form>
+
+          <!-- Live Underwriting Preview -->
+          <aside class="card preview-card" aria-label="Live underwriting preview">
+            <div class="preview-card__top">
+              <span class="mono-label">LIVE UNDERWRITING PREVIEW</span>
+              <span class="risk-badge" id="previewRiskBadge">LOW RISK</span>
+            </div>
+            <div class="preview-premium">
+              <span class="preview-premium__val" id="previewPremium">$0.00</span>
+            </div>
+            <dl class="preview-specs">
+              <div><dt>Estimated Cast</dt><dd id="previewLength">315.0 cm</dd></div>
+              <div><dt>Temperament</dt><dd id="previewVibe">Loyal</dd></div>
+              <div><dt>Active Riders</dt><dd id="previewRiders">1 selected</dd></div>
+              <div><dt>Real-World Utility</dt><dd>0.0%</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 2: CERTIFIED POLICY & ACTUARIAL TABLE ===== -->
+    <section id="policy" class="section section--dark" hidden="">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <p class="eyebrow">Step 02 · Issued Instrument</p>
+          <h2>Official Certificate of Shadow Insurance</h2>
+          <p class="section-sub" id="policySub">Issued by Umbra Mutual (fictional).</p>
+        </div>
+
+        <div class="policy-layout">
+          <article class="certificate" id="certificate">
+            <div class="certificate__border">
+              <header class="certificate__head">
+                <svg class="certificate__seal" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+                  <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                  <path d="M32 10 A22 22 0 0 1 32 54 Z" fill="currentColor"></path>
+                </svg>
+                <p class="certificate__issuer">UMBRA MUTUAL · SHADOW UNDERWRITING DIVISION</p>
+                <h3>Certificate of Shadow Insurance</h3>
+                <p class="certificate__id" id="certId">POLICY #UM-000000</p>
+              </header>
+
+              <dl class="certificate__ledger">
+                <div><dt>Named Insured</dt><dd id="certHolder">Anonymous Citizen</dd></div>
+                <div><dt>Insured Cast Length</dt><dd id="certLength">—</dd></div>
+                <div><dt>Risk Classification</dt><dd id="certRisk">—</dd></div>
+                <div><dt>Monthly Premium</dt><dd id="certPremium">—</dd></div>
+                <div><dt>Covered Perils</dt><dd id="certCoverage">—</dd></div>
+                <div><dt>Standard Exclusions</dt><dd id="certExclusions">—</dd></div>
+                <div><dt>Endorsements / Riders</dt><dd id="certRiders">—</dd></div>
+              </dl>
+
+              <footer class="certificate__foot">
+                <div class="signature-block">
+                  <span class="signature-script">E. Penumbra</span>
+                  <span class="signature-title">Chief Shadow Actuary</span>
+                </div>
+                <p class="certificate__legal">
+                  Legally meaningless · Emotionally priceless · Non-transferable
+                </p>
+              </footer>
+            </div>
+          </article>
+
+          <div class="policy-actions-panel">
+            <div class="card card--dark">
+              <span class="mono-label">UNDERWRITER'S MEMORANDUM</span>
+              <p class="memo-text" id="underwriterNote">—</p>
+              <div class="action-stack">
+                <button class="btn btn--primary btn--lg btn--full" id="downloadBtn" type="button">
+                  Download High-Res Certificate (.png)
+                </button>
+                <button class="btn btn--outline-light btn--full" id="copyPolicyBtn" type="button">
+                  Copy Policy Summary
+                </button>
+                <button class="btn btn--ghost-light btn--full" id="restartBtn" type="button">
+                  Underwrite Another Shadow
+                </button>
+              </div>
+              <p class="fine-light">Zero premiums collected. Zero liability assumed.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actuarial Table -->
+        <div class="card card--dark actuarial-card">
+          <div class="actuarial-head">
+            <div>
+              <h3>Actuarial Risk Schedule</h3>
+              <p class="muted-light">Fabricated figures for comedic underwriting. Your selected tier is highlighted.</p>
+            </div>
+            <span class="mono-tag">PLACEHOLDER DATA</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sunlight Condition</th>
+                  <th>Cast Multiplier</th>
+                  <th>Departure Risk</th>
+                  <th>Base Premium</th>
+                </tr>
+              </thead>
+              <tbody id="actuarialBody"><tr class="is-selected"><td>Blazing Sun</td><td>1.8× height</td><td>Low (Loyal attachment)</td><td>$0.00 / mo</td></tr><tr><td>Partly Cloudy</td><td>0.9× height</td><td>Medium (Intermittent)</td><td>$4.99 / mo</td></tr><tr><td>Overcast</td><td>0.2× height</td><td>High (Low contrast)</td><td>$9.99 / mo</td></tr><tr><td>Night / No Sun</td><td>0.0× (Absent)</td><td>Critical (Off premises)</td><td>$19.99 / mo</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 3: SHADOW ASSET INDEX ===== -->
+    <section id="market" class="section section--bordered">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Live Telemetry · Shadow Index</p>
+          <h2>Your shadow has a market valuation.</h2>
+          <p class="section-sub">A completely unbacked, non-tradable benchmark tracking global shadow equity.</p>
+        </div>
+
+        <div class="card market-terminal">
+          <div class="market-terminal__top">
+            <div>
+              <span class="mono-label">UMBRA BENCHMARK · SHDW / USD</span>
+              <div class="market-price-row">
+                <span class="market-price" id="mktPrice">$1,362.02</span>
+                <span class="market-delta is-up" id="mktChg">+1.9%</span>
+              </div>
+            </div>
+            <div class="market-worth-box">
+              <span class="mono-label">ESTIMATED PERSONAL SHADOW EQUITY</span>
+              <span class="market-worth-val" id="mktWorth">$27,454</span>
+            </div>
+          </div>
+
+          <div class="market-chart-wrap" aria-hidden="true">
+            <svg id="marketSparkSvg" viewBox="0 0 600 120" preserveAspectRatio="none" class="market-svg">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.22"></stop>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <path id="sparkArea" fill="url(#sparkFill)" d="M0.0,46.7 L22.2,34.2 L44.4,25.8 L66.7,12.0 L88.9,41.5 L111.1,69.8 L133.3,82.6 L155.6,98.2 L177.8,106.9 L200.0,108.0 L222.2,16.4 L244.4,15.9 L266.7,21.6 L288.9,23.6 L311.1,22.1 L333.3,25.6 L355.6,29.9 L377.8,33.9 L400.0,24.1 L422.2,34.1 L444.4,41.2 L466.7,44.3 L488.9,55.8 L511.1,61.3 L533.3,72.1 L555.6,62.3 L577.8,72.1 L600.0,66.5 L600,120 L0,120 Z"></path>
+              <path id="sparkLine" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M0.0,46.7 L22.2,34.2 L44.4,25.8 L66.7,12.0 L88.9,41.5 L111.1,69.8 L133.3,82.6 L155.6,98.2 L177.8,106.9 L200.0,108.0 L222.2,16.4 L244.4,15.9 L266.7,21.6 L288.9,23.6 L311.1,22.1 L333.3,25.6 L355.6,29.9 L377.8,33.9 L400.0,24.1 L422.2,34.1 L444.4,41.2 L466.7,44.3 L488.9,55.8 L511.1,61.3 L533.3,72.1 L555.6,62.3 L577.8,72.1 L600.0,66.5"></path>
+            </svg>
+          </div>
+
+          <div class="market-controls">
+            <div class="field">
+              <div class="field-label-row">
+                <label for="mktHeight">Subject Height</label>
+                <span class="mono-val"><b id="mktHeightVal">175</b> cm</span>
+              </div>
+              <input id="mktHeight" type="range" min="50" max="250" value="175">
+            </div>
+            <div class="field">
+              <label for="mktVibe">Temperament Multiplier</label>
+              <select id="mktVibe">
+                <option value="loyal">Loyal (1.0× Blue-Chip)</option>
+                <option value="moody">Moody (0.7× Volatile)</option>
+                <option value="chaotic">Chaotic (1.6× Speculative)</option>
+                <option value="avoidant">Avoidant (0.4× Flight Risk)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 4: CLAIMS DEPARTMENT ===== -->
+    <section id="claims" class="section section--bordered">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Step 03 · Claims Adjudication</p>
+          <h2>Something happened to your shadow?</h2>
+          <p class="section-sub">Submit an incident report for instant automated adjudication and likely denial.</p>
+        </div>
+
+        <div class="claims-grid">
+          <div class="card">
+            <div class="field">
+              <label for="claimType">Nature of Incident</label>
+              <select id="claimType">
+                <option value="noon">It abandoned me at solar noon</option>
+                <option value="night">It vanished after sunset (Loophole)</option>
+                <option value="stolen">It was stolen by a taller pedestrian</option>
+                <option value="rude">It refused to match my posture</option>
+                <option value="stepped">A stranger stepped on it without apologizing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="claimNotes">Brief Statement <span class="muted">(optional)</span></label>
+              <textarea id="claimNotes" rows="3" placeholder="Describe the lighting conditions at the time of loss..."></textarea>
+            </div>
+            <button class="btn btn--primary btn--lg btn--full" id="claimBtn" type="button">
+              Submit Claim for Adjudication
+            </button>
+          </div>
+
+          <div class="card claim-verdict" id="claimVerdict" aria-live="polite">
+            <div class="claim-verdict__empty" id="claimEmpty">
+              <span class="mono-label">ADJUDICATION STATUS: STANDBY</span>
+              <p>Select an incident on the left to receive an instant, binding determination from our automated actuary.</p>
+            </div>
+            <div class="claim-verdict__result" id="claimFilled" hidden="">
+              <div class="verdict-stamp" id="verdictStamp">DENIED</div>
+              <span class="mono-label" id="verdictRef">CLAIM #CLM-0000</span>
+              <p class="verdict-text" id="claimResult"></p>
+              <p class="fine" id="verdictSub">Remedy: Please wait for the Earth to rotate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT / CHARTER ===== -->
+    <section id="about" class="section section--bordered">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Corporate Charter</p>
+          <h2>Why Umbra Mutual exists</h2>
+        </div>
+
+        <div class="charter-grid">
+          <article class="card">
+            <span class="mono-label">01 · THE NON-PROBLEM</span>
+            <h3>Zero existential risk</h3>
+            <p>
+              People insure phones, flights, and pets. Yet your shadow is the one asset that physically cannot leave you
+              (except briefly at noon, allegedly). We built a product for a risk that does not exist.
+            </p>
+          </article>
+          <article class="card">
+            <span class="mono-label">02 · UNIT ECONOMICS</span>
+            <h3>Imaginary solvency</h3>
+            <p>
+              Our Free Tier covers one (1) personal shadow forever. Our Pro Tier covers the exact same shadow
+              <em>with greater confidence</em>, billed monthly in currency we invented.
+            </p>
+          </article>
+          <article class="card">
+            <span class="mono-label">03 · THE PROMISE</span>
+            <h3>Beautifully useless</h3>
+            <p>
+              In a market crowded with startups solving real problems, Umbra Mutual is brave enough to solve none of them —
+              with institutional-grade typography.
+            </p>
+          </article>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is my shadow actually covered if I download the certificate?</summary>
+            <p>Your shadow is covered by the laws of optics, not by us. The PNG certificate is legally meaningless and emotionally priceless.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why is the Night-time claim approved?</summary>
+            <p>Our founding actuary accidentally wrote night-time departure into the covered perils clause in 1894. Payouts are issued in imaginary USD.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you collect my height or personal data?</summary>
+            <p>No. Everything runs 100% locally in your browser. Zero tracking, zero backend, zero liability.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>Umbra Mutual</strong> · Shadow Insurance Division
+      </div>
+      <div class="site-footer__right">
+        <span class="mono-label">© <span id="year"></span> UMBRA MUTUAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification for copy feedback -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
